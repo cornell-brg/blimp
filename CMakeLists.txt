@@ -37,6 +37,7 @@ set(V_TEST_FILES
   hw/execute/test/l7/LoadStoreUnitL7_test.v
   hw/execute/test/l8/CSRL8_test.v
   hw/execute/test/l8/ALUF_test.v
+  hw/execute/test/l8/FSqrt_test.v
   hw/execute/test/l8/FPInstUnit_test.v
   hw/execute/test/l9/FPUMult_test.v
   hw/fetch/test/FetchUnitL1_test.v
