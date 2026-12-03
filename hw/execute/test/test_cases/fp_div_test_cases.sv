@@ -1,8 +1,8 @@
 //========================================================================
 // fp_div_test_cases.sv
 //========================================================================
-// Basic smoke tests for FDIV.S: normal division + IEEE-754 special cases 
-// (NaN-input case intentionally deferred — see FDiv.v )
+// Basic smoke tests for FDIV.S: normal division + IEEE-754 special cases
+// (NaN-input case intentionally deferred)
 //========================================================================
 
 task run_fp_div_test_cases();
@@ -35,7 +35,7 @@ task run_fp_div_test_cases();
   send( 32'h0, 6, 32'h7F800000, 32'h7F800000, 5'd7, OP_FADD_S );
   recv( 32'h0, 6, 5'd7, 32'h7FC00000, 1'b1 );
 
-    // Inf / 1.0 = Inf
+  // Inf / 1.0 = Inf
   send( 32'h0, 7, 32'h7F800000, 32'h3F800000, 5'd8, OP_FADD_S );
   recv( 32'h0, 7, 5'd8, 32'h7F800000, 1'b1 );
 
@@ -46,5 +46,5 @@ task run_fp_div_test_cases();
   // 0.0 / 1.0 = 0.0
   send( 32'h0, 1, 32'h00000000, 32'h3F800000, 5'd10, OP_FADD_S );
   recv( 32'h0, 1, 5'd10, 32'h00000000, 1'b1 );
-  
+
 endtask
