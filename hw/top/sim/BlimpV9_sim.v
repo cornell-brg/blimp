@@ -96,7 +96,9 @@ module BlimpV9_sim;
     input bit [31:0] addr,
     input bit [31:0] data
   );
+    /* verilator lint_on FUNCTIMECTL */
     fl_mem.init_mem( addr, data );
+    /* verilator lint_on FUNCTIMECTL */
   endfunction
 
   export "DPI-C" function init_mem;

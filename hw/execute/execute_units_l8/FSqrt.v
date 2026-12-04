@@ -1,9 +1,13 @@
 //========================================================================
-// FDiv.v
+// FSqrt.v
 //========================================================================
-// Single-precision floating-point divider (FDIV.S).
+// Single-precision floating-point divider (FSQRT.S).
 //========================================================================
-
+/*
+  Follows IEEE standards.
+  Takes ~30 cycles
+  
+*/
 `ifndef HW_EXECUTE_EXECUTE_UNITS_L8_FDIV_V
 `define HW_EXECUTE_EXECUTE_UNITS_L8_FDIV_V
 

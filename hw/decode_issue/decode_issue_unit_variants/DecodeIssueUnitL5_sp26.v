@@ -136,7 +136,8 @@ module DecodeIssueUnitL5_sp26 #(
 
   assign is_fp_alu   = (decoder_uop == OP_FADD_S) ||
                         (decoder_uop == OP_FSUB_S) ||
-                        (decoder_uop == OP_FMUL_S);
+                        (decoder_uop == OP_FMUL_S) ||
+                        (decoder_uop == OP_FSQRT_S);
   assign is_fsgnj    = (decoder_uop == OP_FSGNJ_S);
   assign is_flw      = (decoder_uop == OP_FLW);
   assign is_fsw      = (decoder_uop == OP_FSW);

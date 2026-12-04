@@ -138,6 +138,7 @@ module SimUtils
     for( int i = 0; i < 3; i = i + 1 ) begin
       @(posedge clk);
     end
+    @(negedge clk);
     rst = 1'b0;
   endtask
 
