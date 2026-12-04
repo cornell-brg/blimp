@@ -151,6 +151,7 @@ module InstDecoder (
         `RVI_INST_FSUB_S:   cs( y, OP_FSUB_S,   j_n,    rs1,   rs2,   rd,   y,  'x,     op2_rf,  op3_x   );
         `RVI_INST_FMUL_S:   cs( y, OP_FMUL_S,   j_n,    rs1,   rs2,   rd,   y,  'x,     op2_rf,  op3_x   );
         `RVI_INST_FSQRT_S:  cs( y, OP_FSQRT_S,  j_n,    rs1,   rx,    rd,   y,  'x,     op2_x,   op3_x   );
+        `RVI_INST_FDIV_S:   cs( y, OP_FDIV_S,   j_n,    rs1,   rs2,   rd,   y,  'x,     op2_rf,  op3_x   );
         `RVI_INST_FLW:      cs( y, OP_FLW,      j_n,    rs1,   rx,    rd,   y,  IMM_I,  op2_imm, op3_mem );
         `RVI_INST_FSW:      cs( y, OP_FSW,      j_n,    rs1,   rs2,   rx,   n,  IMM_S,  op2_imm, op3_mem );
         `RVI_INST_FSGNJ_S:  cs( y, OP_FSGNJ_S,  j_n,    rs1,   rs2,   rd,   y,  'x,     op2_rf,  op3_x   );

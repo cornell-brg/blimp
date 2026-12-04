@@ -134,15 +134,16 @@ module DecodeIssueUnitL5_sp26 #(
   logic need_int_rs1, need_int_rs2, need_fp_rs1, need_fp_rs2;
   logic fp_writes_rd;
 
-  assign is_fp_alu   = (decoder_uop == OP_FADD_S) ||
+  assign is_fp_alu   =  (decoder_uop == OP_FADD_S) ||
                         (decoder_uop == OP_FSUB_S) ||
                         (decoder_uop == OP_FMUL_S) ||
+                        (decoder_uop == OP_FDIV_S) ||
                         (decoder_uop == OP_FSQRT_S);
-  assign is_fsgnj    = (decoder_uop == OP_FSGNJ_S);
-  assign is_flw      = (decoder_uop == OP_FLW);
-  assign is_fsw      = (decoder_uop == OP_FSW);
-  assign is_fmv_x_w  = (decoder_uop == OP_FMV_X_W);  // FP→INT
-  assign is_fmv_w_x  = (decoder_uop == OP_FMV_W_X);  // INT→FP
+  assign is_fsgnj    =  (decoder_uop == OP_FSGNJ_S);
+  assign is_flw      =  (decoder_uop == OP_FLW);
+  assign is_fsw      =  (decoder_uop == OP_FSW);
+  assign is_fmv_x_w  =  (decoder_uop == OP_FMV_X_W);  // FP→INT
+  assign is_fmv_w_x  =  (decoder_uop == OP_FMV_W_X);  // INT→FP
   
   // Which register file supplies each architectural operand
   assign need_fp_rs1  = is_fp_alu || is_fsgnj || is_fmv_x_w ||

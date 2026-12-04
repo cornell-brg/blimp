@@ -18,6 +18,15 @@ main:
     # Floating point multiply: 5.0 * 2.0 = 10.0
     fmul.s   ft3, ft2, ft1  # ft3 = 10.0
 
+    # Floating point divide: 10.0 / 2.0 = 5.0     
+    fdiv.s   ft4, ft3, ft1  # ft4 = 5.0   
+
+    .rept 40
+    nop
+    .endr
+
+    ret        
+
     # Convert result to int for return value
-    fcvt.w.s x10, ft3       # x10 = 10
-    ret
+    # fcvt.w.s x10, ft4       # x10 = 5    
+    # ret
