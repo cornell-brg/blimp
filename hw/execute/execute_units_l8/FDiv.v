@@ -41,7 +41,6 @@ module FPRound (
 // 2.5 -> 2 // rounded down for nearest even
 // 3.5 -> 4 // rounded up for nearest even
 // Check overflow due to rounding, as well as regular overflow from our final result?
-// I think we only hae to check once after the round?
   logic        increment; // 1 round up, 0 = round down / drop the bits
   logic [24:0] mant_sum;  // Mantissa after adding inc
   logic [24:0] mant_post; // Mantissa after potentially adjusting for spillover
@@ -146,7 +145,7 @@ module FDiv (
   end
 
   //----------------------------------------------------------------------
-  // DIVIDE LOGIC-- PUT ALL UR WORK HERE SHEHROZE!!
+  // DIVIDE LOGIC --
   //----------------------------------------------------------------------
 
   localparam p_expwidth = 8;

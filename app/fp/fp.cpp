@@ -18,8 +18,8 @@ int main()
   // }
 
   float a = 1.25f;
-  float b = 2.0f; 
-  float c = fadd(a, b);
+  volatile float b = 2.0f;
+  float c = fadd(a, b) / b;
 
   // Convert to int: 3.25 to 3
   int result = (int)c;
