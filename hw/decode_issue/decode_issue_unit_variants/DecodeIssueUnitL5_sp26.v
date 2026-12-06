@@ -302,8 +302,7 @@ module DecodeIssueUnitL5_sp26 #(
     final_stall_pending =
         (need_int_rs1 & lookup_pending_int[0]) |
         (need_int_rs2 & lookup_pending_int[1]) |
-        (need_fp_rs1  & lookup_pending_fp [0]) |
-        (need_fp_rs2  & lookup_pending_fp [1]) |
+        ((need_fp_rs1 | need_fp_rs2) & (lookup_pending_fp[0] | lookup_pending_fp[1])) | // Change the stall signal slightly. stall if any one of the sources is pending
         (decoder_wen  & X_xfer &
          (fp_writes_rd ? !alloc_rdy_fp : !alloc_rdy_int));
   end
