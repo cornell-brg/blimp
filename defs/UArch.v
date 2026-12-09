@@ -14,7 +14,7 @@ package UArch;
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   // A linearization of opcodes to indicate a specific instruction type
 
-  parameter num_ops = 49;
+  parameter num_ops = 50;
 
   typedef enum logic [$clog2(num_ops)-1:0] {
     // Arithmetic

@@ -86,11 +86,11 @@ module BlimpV9 #(
     .p_seq_num_bits   (p_seq_num_bits),
     .p_phys_addr_bits (p_phys_addr_bits)
   ) fp_mul_d_intf();
+
   D__XIntf #( 
     .p_seq_num_bits   (p_seq_num_bits),
     .p_phys_addr_bits (p_phys_addr_bits)
    ) fp_div_d_intf();
-
 
   D__XIntf #(
     .p_seq_num_bits   (p_seq_num_bits),
@@ -407,12 +407,12 @@ module BlimpV9 #(
         d__x_intfs[4].rdy = fp_addsub_d_intf.rdy;
       else if ( fp_sel_mul )
         d__x_intfs[4].rdy = fp_mul_d_intf.rdy;
+      else if ( fp_sel_inst )
+        d__x_intfs[4].rdy = fp_inst_d_intf.rdy;
       else if ( fp_sel_div )
         d__x_intfs[4].rdy = fp_div_d_intf.rdy;
       else if ( fp_sel_sqrt )
         d__x_intfs[4].rdy = fp_sqrt_d_intf.rdy;
-      else if ( fp_sel_inst )
-        d__x_intfs[4].rdy = fp_inst_d_intf.rdy;
       else
         d__x_intfs[4].rdy = 1'b0;
     end
@@ -456,7 +456,7 @@ module BlimpV9 #(
                                  & (~buffer_fp_mul_intf.val);
   assign buffer_fp_div_intf.rdy    = buffer_fp_intf.rdy & (~buffer_fp_addsub_intf.val) & (~buffer_fp_mul_intf.val) & (~buffer_fp_inst_intf.val);
   assign buffer_fp_sqrt_intf.rdy   = buffer_fp_intf.rdy & (~buffer_fp_addsub_intf.val)
-                                 & (~buffer_fp_mul_intf.val) & (~buffer_fp_inst_intf.val);
+                                 & (~buffer_fp_mul_intf.val) & (~buffer_fp_inst_intf.val) & (~buffer_fp_div_intf.val);
 
   // FP result mux
   always_comb begin
