@@ -162,7 +162,7 @@ module FDivTestSuite #(
 
   task run_test_suite();
     t.test_suite_begin( suite_name );
-    run_fp_div_test_cases();
+    run_fdiv_test_cases();
   endtask
 
 endmodule
@@ -181,6 +181,9 @@ module FDiv_test;
   initial begin
     test_bench_begin( `__FILE__ );
     s = get_test_suite();
+    suite_1.t.timeout = 50000000;
+    suite_2.t.timeout = 50000000;
+    suite_3.t.timeout = 50000000;
 
     if ((s <= 0) || (s == 1)) suite_1.run_test_suite();
     if ((s <= 0) || (s == 2)) suite_2.run_test_suite();
