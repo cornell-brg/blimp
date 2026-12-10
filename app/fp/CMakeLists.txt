@@ -1,7 +1,7 @@
 # ========================================================================
 # CMakeLists.txt
 # ========================================================================
-# Specifying the files to build "fp"
+# Specifying the files to build "fp" fp.cpp or fp.s for assmbly
 
 set(APP_FILES
   fp.s

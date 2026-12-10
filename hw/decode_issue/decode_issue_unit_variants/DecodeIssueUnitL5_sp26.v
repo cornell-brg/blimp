@@ -137,7 +137,8 @@ module DecodeIssueUnitL5_sp26 #(
   assign is_fp_alu   =  (decoder_uop == OP_FADD_S) ||
                         (decoder_uop == OP_FSUB_S) ||
                         (decoder_uop == OP_FMUL_S) ||
-                        (decoder_uop == OP_FDIV_S);
+                        (decoder_uop == OP_FDIV_S) ||
+                        (decoder_uop == OP_FSQRT_S);
   assign is_fsgnj    =  (decoder_uop == OP_FSGNJ_S);
   assign is_flw      =  (decoder_uop == OP_FLW);
   assign is_fsw      =  (decoder_uop == OP_FSW);
@@ -299,8 +300,7 @@ module DecodeIssueUnitL5_sp26 #(
 
     // Stall only on the lookups you actually enabled + required allocation
     final_stall_pending =
-        (need_int_rs1 & lookup_pending_int[0]) |
-        (need_int_rs2 & lookup_pending_int[1]) |
+        ((need_int_rs1 | need_int_rs2) & (lookup_pending_int[0] | lookup_pending_int[1])) |
         ((need_fp_rs1 | need_fp_rs2) & (lookup_pending_fp[0] | lookup_pending_fp[1])) | // Change the stall signal slightly. stall if any one of the sources is pending
         (decoder_wen  & X_xfer &
          (fp_writes_rd ? !alloc_rdy_fp : !alloc_rdy_int));

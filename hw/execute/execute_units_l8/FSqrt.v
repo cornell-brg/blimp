@@ -1,11 +1,15 @@
 //========================================================================
-// FDiv.v
+// FSqrt.v
 //========================================================================
-// Single-precision floating-point divider (FDIV.S).
+// Single-precision floating-point divider (FSQRT.S).
 //========================================================================
-
-`ifndef HW_EXECUTE_EXECUTE_UNITS_L8_FDIV_V
-`define HW_EXECUTE_EXECUTE_UNITS_L8_FDIV_V
+/*
+  Follows IEEE standards.
+  Takes ~30 cycles
+  
+*/
+`ifndef HW_EXECUTE_EXECUTE_UNITS_L8_FSQRT_V
+`define HW_EXECUTE_EXECUTE_UNITS_L8_FSQRT_V
 
 `include "defs/UArch.v"
 `include "intf/D__XIntf.v"
@@ -238,7 +242,7 @@ typedef enum logic [2:0]{
     DONE: begin
       // wait for rdy & valid to deliver data
       // maybe allow another val to enter?
-      if (W_xfer && D.val) begin
+      if (D_xfer) begin
         fnum <= D.op1;
         count <= 5'd0;
         r <= '0;
@@ -275,7 +279,7 @@ typedef enum logic [2:0]{
   // Outputs
   //----------------------------------------------------------------------
 
-  assign D.rdy = (state==IDLE) || (state==DONE);
+  assign D.rdy = W_xfer  || !D_reg.val;
   assign W.val = D_reg.val && (state == DONE);
 
   assign W.pc      = D_reg.pc;
@@ -321,4 +325,4 @@ typedef enum logic [2:0]{
 
 endmodule
 
-`endif // HW_EXECUTE_EXECUTE_UNITS_L8_FDIV_V
+`endif // HW_EXECUTE_EXECUTE_UNITS_L8_FSQRT_V

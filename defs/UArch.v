@@ -14,7 +14,7 @@ package UArch;
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   // A linearization of opcodes to indicate a specific instruction type
 
-  parameter num_ops = 49;
+  parameter num_ops = 50;
 
   typedef enum logic [$clog2(num_ops)-1:0] {
     // Arithmetic
@@ -70,6 +70,7 @@ package UArch;
     OP_FADD_S,
     OP_FSUB_S,
     OP_FMUL_S,
+    OP_FSQRT_S,
     OP_FDIV_S,
     OP_FLW,
     OP_FSW,
@@ -129,6 +130,7 @@ package UArch;
   parameter OP_FADD_VEC   = num_ops'(1 << OP_FADD_S );
   parameter OP_FSUB_VEC   = num_ops'(1 << OP_FSUB_S );
   parameter OP_FMUL_VEC   = num_ops'(1 << OP_FMUL_S );
+  parameter OP_FSQRT_VEC  = num_ops'(1 << OP_FSQRT_S );
   parameter OP_FDIV_VEC   = num_ops'(1 << OP_FDIV_S );
   parameter OP_FLW_VEC    = num_ops'(1 << OP_FLW    );
   parameter OP_FSW_VEC    = num_ops'(1 << OP_FSW    );

@@ -104,6 +104,7 @@ enum inst_name_t {
   FSUB_S,
   FMUL_S,
   FDIV_S,
+  FSQRT_S,
   FLW,
   FSW,
   FSGNJ_S,
@@ -218,6 +219,7 @@ const inst_spec_t inst_specs[] = {
     { FSUB_S,   "fsub.s   frd, frs1, frs2", 0x08000053, 0xFE00007F },
     { FMUL_S,   "fmul.s   frd, frs1, frs2", 0x10000053, 0xFE00007F },
     { FDIV_S,   "fdiv.s   frd, frs1, frs2", 0x18000053, 0xFE00007F },
+    { FSQRT_S,  "fsqrt.s  frd, frs1", 0x58000053, 0xFFF0007F },
 
     // flw: FP destination, INT base register
     { FLW,      "flw      frd, imm_i(rs1)", 0x00002007, 0x0000707F },
