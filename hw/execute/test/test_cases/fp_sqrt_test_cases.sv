@@ -18,7 +18,7 @@ import "DPI-C" function int unsigned sf_fsqrt(input int unsigned a);
 
 // There is no OP_FSQRT_S in defs/UArch.v yet and FSqrt ignores uop, so
 // use a placeholder uop. Change it here if the real one is added.
-localparam rv_uop p_sqrt_uop = OP_FADD_S;
+localparam rv_uop p_sqrt_uop = OP_FSQRT_S;
 
 //----------------------------------------------------------------------
 // test_case_sqrt_basic
@@ -67,7 +67,7 @@ task test_case_sqrt_exact();
       send('1, 3, 32'h40100000, 32'h0, 5'h4, p_sqrt_uop); // sqrt(2.25)
       send('0, 4, 32'h40800000, 32'h0, 5'h5, p_sqrt_uop); // sqrt(4.0)
       send('1, 5, 32'h42c80000, 32'h0, 5'h6, p_sqrt_uop); // sqrt(100.0)
-      send('0, 6, 32'h5e800000, 32'h0, 5'h7, p_sqrt_uop); // sqrt(2^64)
+      send('0, 6, 32'h5f800000, 32'h0, 5'h7, p_sqrt_uop); // sqrt(2^64)
       send('1, 7, 32'h1f800000, 32'h0, 5'h8, p_sqrt_uop); // sqrt(2^-64)
     end
 
@@ -140,7 +140,7 @@ task test_case_sqrt_exponent();
       send('0, 2, 32'h7f000000, 32'h0, 5'h3, p_sqrt_uop); // 2^127    (odd)
       send('1, 3, 32'h7e800000, 32'h0, 5'h4, p_sqrt_uop); // 2^126    (even)
       send('0, 4, 32'h34000000, 32'h0, 5'h5, p_sqrt_uop); // 2^-23    (odd)
-      send('1, 5, 32'h5f000000, 32'h0, 5'h6, p_sqrt_uop); // 2^64     (even)
+      send('1, 5, 32'h5f800000, 32'h0, 5'h6, p_sqrt_uop); // 2^64     (even)
       send('0, 6, 32'h00800000, 32'h0, 5'h7, p_sqrt_uop); // 2^-126   (min normal, even)
       send('1, 7, 32'h01000000, 32'h0, 5'h8, p_sqrt_uop); // 2^-125   (odd)
     end
