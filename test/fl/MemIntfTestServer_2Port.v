@@ -35,17 +35,17 @@ module MemIntfTestServer_2Port #(
 
   logic [31:0] mem [logic [31:0]];
 
-  always_ff @( posedge clk ) begin
+  always @( posedge clk ) begin
     if( rst )
       mem.delete();
   end
 
-  task init_mem(
+  function void init_mem(
     input logic [31:0] addr,
     input logic [31:0] data
   );
     mem[addr] = data;
-  endtask
+  endfunction
 
   //----------------------------------------------------------------------
   // Keep track of cycles since reset

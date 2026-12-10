@@ -146,6 +146,19 @@ module InstDecoder (
         `RVM_INST_DIVU:   cs( y, OP_DIVU,   j_n,    rs1,   rs2,   rd,   y,  'x,     op2_rf,  op3_x   );
         `RVM_INST_REM:    cs( y, OP_REM,    j_n,    rs1,   rs2,   rd,   y,  'x,     op2_rf,  op3_x   );
         `RVM_INST_REMU:   cs( y, OP_REMU,   j_n,    rs1,   rs2,   rd,   y,  'x,     op2_rf,  op3_x   );
+        
+        `RVI_INST_FADD_S:   cs( y, OP_FADD_S,   j_n,    rs1,   rs2,   rd,   y,  'x,     op2_rf,  op3_x   );
+        `RVI_INST_FSUB_S:   cs( y, OP_FSUB_S,   j_n,    rs1,   rs2,   rd,   y,  'x,     op2_rf,  op3_x   );
+        `RVI_INST_FMUL_S:   cs( y, OP_FMUL_S,   j_n,    rs1,   rs2,   rd,   y,  'x,     op2_rf,  op3_x   );
+        `RVI_INST_FSQRT_S:  cs( y, OP_FSQRT_S,  j_n,    rs1,   rx,    rd,   y,  'x,     op2_x,   op3_x   );
+        `RVI_INST_FDIV_S:   cs( y, OP_FDIV_S,   j_n,    rs1,   rs2,   rd,   y,  'x,     op2_rf,  op3_x   );
+        `RVI_INST_FLW:      cs( y, OP_FLW,      j_n,    rs1,   rx,    rd,   y,  IMM_I,  op2_imm, op3_mem );
+        `RVI_INST_FSW:      cs( y, OP_FSW,      j_n,    rs1,   rs2,   rx,   n,  IMM_S,  op2_imm, op3_mem );
+        `RVI_INST_FSGNJ_S:  cs( y, OP_FSGNJ_S,  j_n,    rs1,   rs2,   rd,   y,  'x,     op2_rf,  op3_x   );
+        `RVI_INST_FCVT_W_S: cs( y, OP_FCVT_W_S, j_n,    rs1,   rx,    rd,   y,  'x,     op2_rf,  op3_x   );
+        `RVI_INST_FMV_X_W:  cs( y, OP_FMV_X_W,  j_n,    rs1,   rx,    rd,   y,  'x,     op2_rf,  op3_x   );
+        `RVI_INST_FMV_W_X:  cs( y, OP_FMV_W_X,  j_n,    rs1,   rx,    rd,   y,  'x,     op2_rf,  op3_x   );
+
         default:          cs( n, 'x,        j_n,    'x,    'x,    'x,   n,  'x,     'x,      'x      );
       endcase
     end
